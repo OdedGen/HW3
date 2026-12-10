@@ -5,13 +5,16 @@ package il.ac.tau.cs.software1.polynomial;
  */
 public class Polynomial {
 
-	// TODO (Question 1): add the field(s) that represent the polynomial. Use arrays only.
-
+private int degree;
+private double[] polynomial;
 	/*
 	 * Creates the zero polynomial: p(x) = 0 for every x.
 	 */
 	public Polynomial() {
-		// TODO (Question 1): implement
+		this.degree = 0;
+		this.polynomial = new double[0];
+		polynomial[0] = 0;
+
 	}
 
 	/*
@@ -22,7 +25,18 @@ public class Polynomial {
 	 * @post: later changes to the given array do not change this polynomial
 	 */
 	public Polynomial(double[] coefficients) {
-		// TODO (Question 1): implement
+		int deg = 0;
+    for (int i = coefficients.length - 1; i >= 0; i--) {
+        if (coefficients[i] != 0) {
+            deg = i;
+            break;
+        }
+    }
+		this.degree = deg ;
+		this.polynomial = new double[deg+1];
+		for(int i = 0; i<=deg; i++){
+			this.polynomial[i] = coefficients[i];
+		}
 	}
 
 	/*
@@ -30,8 +44,7 @@ public class Polynomial {
 	 * The degree of the zero polynomial is 0.
 	 */
 	public int getDegree() {
-		// TODO (Question 1): implement
-		return 0;
+		return this.degree;
 	}
 
 	/*
@@ -41,8 +54,10 @@ public class Polynomial {
 	 * @pre: n >= 0
 	 */
 	public double getCoefficient(int n) {
-		// TODO (Question 1): implement
-		return 0.0;
+		if (n> this.degree){
+			return 0;
+		}
+		return this.polynomial[n];
 	}
 
 	/*
@@ -52,8 +67,54 @@ public class Polynomial {
 	 * @pre: n >= 0
 	 */
 	public void setCoefficient(int n, double c) {
-		// TODO (Question 2): implement
-	}
+
+		if (n> degree){
+			if(c ==0 ){
+				return;
+			}
+			double[] newPoly =  new double[n+1];
+			for(int i= 0; i<= degree; i++){
+				newPoly[i] = polynomial[i];
+			}
+			newPoly[n] = c;
+			polynomial = newPoly;
+			degree = n;
+		}
+		else if (n == degree){
+			if(c!=0){
+				polynomial[n]=c;
+				return;
+			}
+			else{
+				if(n==0){
+					degree = 0;
+					polynomial[0] = 0;
+					return;
+
+				}
+			
+			for (int i=n-1; i>=0; i--){
+				if ( polynomial[i] == 0){
+					continue;
+				}
+				else{
+					degree = i;}
+			double[] coeffs =  new double[degree +1];	
+				for(int k= 0; k<= degree; k++){
+					coeffs[k] = polynomial[k];
+				}
+				polynomial = coeffs;
+				return;
+			}
+			degree = 0;
+			polynomial = new double[]{0};
+			return;
+		}}
+			if(n<degree){
+				polynomial[n] = c;
+		}}
+		
+	
 
 	/*
 	 * Adds the given polynomial to this polynomial, and returns the sum as a new polynomial.
