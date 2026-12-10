@@ -12,7 +12,7 @@ private double[] polynomial;
 	 */
 	public Polynomial() {
 		this.degree = 0;
-		this.polynomial = new double[0];
+		this.polynomial = new double[1];
 		polynomial[0] = 0;
 
 	}
@@ -122,8 +122,23 @@ private double[] polynomial;
 	 * @post: this polynomial and the given polynomial are not changed
 	 */
 	public Polynomial adds(Polynomial polynomial) {
-		// TODO (Question 3): implement
-		return null;
+		int newDeg = Math.max(this.degree, polynomial.degree);
+		int minDeg = Math.min(this.degree, polynomial.degree);
+		boolean bigger = this.degree >= polynomial.degree;
+		double[] newPol = new double[newDeg+1];
+		for(int i = 0; i<=minDeg;i++){
+			newPol[i] = this.polynomial[i] + polynomial.polynomial[i];
+		}
+		if(bigger){
+			for(int i = minDeg+1; i<= newDeg; i++)
+			{newPol[i] = this.polynomial[i];}
+		}
+		else{
+			for(int i = minDeg+1; i<=newDeg; i++){
+				newPol[i] = polynomial.polynomial[i];
+			}
+		}
+		return new Polynomial(newPol);
 	}
 
 	/*
@@ -132,16 +147,25 @@ private double[] polynomial;
 	 * @post: this polynomial is not changed
 	 */
 	public Polynomial multiply(double a) {
-		// TODO (Question 3): implement
-		return null;
+		if (a == 0){
+			return new Polynomial();
+		}
+		double[] newPol = new double[degree+1];
+		for(int i=0; i<=degree; i++){
+			newPol[i] = a * polynomial[i];
+		}
+		return new Polynomial(newPol);
 	}
 
 	/*
 	 * Returns the value of this polynomial for the given x.
 	 */
 	public double computePolynomial(double x) {
-		// TODO (Question 4): implement
-		return 0.0;
+		double sum = 0;
+		for(int i=0; i<=degree; i++){
+			sum = sum + polynomial[i]*Math.pow(x,i);
+		}
+		return sum;
 	}
 
 	/*
@@ -152,8 +176,14 @@ private double[] polynomial;
 	 * @post: this polynomial is not changed
 	 */
 	public Polynomial getFirstDerivation() {
-		// TODO (Question 5): implement
-		return null;
+		if(degree ==0 ){
+			return new Polynomial();
+		}
+		double derivative[] = new double[degree];
+		for(int i = 0; i<degree; i++){
+			derivative[i] = (i+1)*polynomial[i+1];
+		}
+		return new Polynomial(derivative);
 	}
 
 	/*
@@ -162,7 +192,12 @@ private double[] polynomial;
 	 * is 0, and the value of the second derivative at x is not 0.
 	 */
 	public boolean isExtrema(double x) {
-		// TODO (Question 6): implement
+		Polynomial derivative = this.getFirstDerivation();
+		if (derivative.computePolynomial(x) == 0){
+			if(derivative.getFirstDerivation().computePolynomial(x) !=0){
+				return true;
+			}
+		}
 		return false;
 	}
 }
