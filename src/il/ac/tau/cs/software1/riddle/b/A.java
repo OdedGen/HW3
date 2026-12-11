@@ -13,15 +13,28 @@ public class A {
 	}
 
 	public static void printA(B b) {
-		/* complete */
+		var originalOut = System.out;
+		var buffer = new java.io.ByteArrayOutputStream();
+		try{ 
+			System.setOut(new java.io.PrintStream(buffer));
+			b.methodA();}
+			finally{
+				System.setOut(originalOut);
+			}
+			String[] lines = buffer.toString().split("\\R");
+if (lines.length > 0) {
+    System.out.println(lines[0]);
+}
+
 	}
 
 	public void printA2() {
-		/* complete */ 
+		B.foo(b); 
 	}
 
 	public static void printA3(A a) {
-		/* complete */
-	}
+
+	a.b.methodB(a.b);}
 	
 }
+
